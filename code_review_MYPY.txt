@@ -1,0 +1,24 @@
+#CODE REVIEW 
+
+(.venv) alex@DESKTOP-844Q6K3:/mnt/c/Users/1/mlops-course/lesson-08-code-review$ uv run mypy . --strict
+
+src/data.py: error: Source file found twice under different module names: "data" and "src.data"
+src/data.py: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#mapping-file-paths-to-modules for more info
+src/data.py: note: Common resolutions include: a) adding `__init__.py` somewhere, b) using `--explicit-package-bases` or adjusting MYPYPATH
+
+Found 1 error in 1 file (errors prevented further checking)
+
+Это означает, что mypy нашел файл src/data.py и интерпретировал его как два отдельных модуля: data и src.data.
+​
+
+Причины возникновения
+Ошибка обычно возникает в следующих ситуациях:
+
+Неправильный способ запуска mypy — когда вы запускаете mypy src/ вместо mypy -p src или mypy .
+
+Отсутствие файлов __init__.py — если в директории src и её поддиректориях нет файлов __init__.py, Python не может правильно определить структуру пакета
+
+Проблемы с namespace packages — при использовании namespace-пакетов без proper конфигурации mypy
+
+Конфликты в MYPY_PATH — когда переменная окружения MYPY_PATH конфликтует с настройками в mypy.ini
+​

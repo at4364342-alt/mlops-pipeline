@@ -1,0 +1,26 @@
+(.venv) alex@DESKTOP-844Q6K3:/mnt/c/Users/1/mlops-course/lesson-08-code-review/src$ darglint data.py
+data.py:load_data:13: DAR402: +r FileNotFoundError
+data.py:load_data:14: DAR402: +r pd.errors.EmptyDataError
+data.py:load_data:15: DAR402: +r pd.errors.ParserError
+data.py:split_data:33: DAR402: +r KeyError
+data.py:split_data:34: DAR402: +r ValueError
+
+data.py:load_data
+DAR402: +r FileNotFoundError - В docstring функции load_data (строка 13) задокументировано исключение FileNotFoundError, но darglint не обнаружил явный raise FileNotFoundError в коде функции
+
+DAR402: +r pd.errors.EmptyDataError - В docstring задокументировано исключение pd.errors.EmptyDataError (строка 14), но оно не поднимается явно в функции
+​
+
+DAR402: +r pd.errors.ParserError - В docstring задокументировано исключение pd.errors.ParserError (строка 15), но оно не поднимается явно в функции
+​
+
+data.py:split_data
+DAR402: +r KeyError - В docstring функции split_data (строка 33) задокументировано исключение KeyError, но оно не поднимается явно в коде
+
+DAR402: +r ValueError - В docstring задокументировано исключение ValueError (строка 34), но оно не поднимается явно в функции
+​
+
+
+(.venv) alex@DESKTOP-844Q6K3:/mnt/c/Users/1/mlops-course/lesson-08-code-review/src$ darglint model.py
+model.py:fit:23: DAR202: + return
+Ошибка DAR202, которую вы видите, означает "The docstring has a return not in definition" — в docstring описан возвращаемый результат (секция Returns), но функция фактически ничего не возвращает.

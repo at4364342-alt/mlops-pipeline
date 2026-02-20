@@ -1,0 +1,5 @@
+site_name: Lesson 08 Docs
+theme:
+  name: mkdocs  # Встроенная
+nav:
+  - index.md
