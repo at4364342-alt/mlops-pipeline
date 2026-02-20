@@ -1,0 +1,164 @@
+#CODE REVIEW 
+
+# FLAKE8_CHECK
+(.venv) alex@DESKTOP-844Q6K3:/mnt/c/Users/1/mlops-course/lesson-08-code-review/src$ flake8 data.py
+data.py:3:1: E302 expected 2 blank lines, found 1
+data.py:6:1: E302 expected 2 blank lines, found 1
+
+# RUFF_CHECK
+I001 [*] Import block is un-sorted or un-formatted
+ --> data.py:1:1
+  |
+1 | import pandas as pd
+  | ^^^^^^^^^^^^^^^^^^^
+2 |
+3 | def load_data(path):
+  |
+help: Organize imports
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.
+
+
+
+# RUFF_CHECK
+I001 [*] Import block is un-sorted or un-formatted
+ --> features.py:1:1
+  |
+1 | / import pandas as pd
+2 | | from datetime import datetime
+  | |_____________________________^
+  |
+help: Organize imports
+
+F401 [*] `datetime.datetime` imported but unused
+ --> features.py:2:22
+  |
+1 | import pandas as pd
+2 | from datetime import datetime
+  |                      ^^^^^^^^
+  |
+help: Remove unused import: `datetime.datetime`
+
+Found 2 errors.
+[*] 2 fixable with the `--fix` option.
+
+# FLAKE8_CHECK
+(.venv) alex@DESKTOP-844Q6K3:/mnt/c/Users/1/mlops-course/lesson-08-code-review/src$ flake8 features.py
+features.py:2:1: F401 'datetime.datetime' imported but unused
+features.py:9:46: W292 no newline at end of file
+
+# RUFF_CHECK
+I001 [*] Import block is un-sorted or un-formatted
+ --> main.py:1:1
+  |
+1 | / import os
+2 | | import pandas as pd
+3 | | from src.data import load_data, split_data
+4 | | from src.features import add_time_features
+5 | | from src.model import TaxiFareModel
+  | |___________________________________^
+6 |
+7 |   """Загружает данные такси, создает признаки и обучает модель предсказания стоимости поездки.
+  |
+help: Organize imports
+
+F401 [*] `os` imported but unused
+ --> main.py:1:8
+  |
+1 | import os
+  |        ^^
+2 | import pandas as pd
+3 | from src.data import load_data, split_data
+  |
+help: Remove unused import: `os`
+
+F401 [*] `pandas` imported but unused
+ --> main.py:2:18
+  |
+1 | import os
+2 | import pandas as pd
+  |                  ^^
+3 | from src.data import load_data, split_data
+4 | from src.features import add_time_features
+  |
+help: Remove unused import: `pandas`
+
+E501 Line too long (92 > 88)
+ --> main.py:7:89
+  |
+5 | from src.model import TaxiFareModel
+6 |
+7 | """Загружает данные такси, создает признаки и обучает модель предсказания стоимости поездки.
+  |                                                                                         ^^^^
+8 |
+9 | Этап 1 из ML пайплайна lesson-08.
+  |
+
+Found 4 errors.
+[*] 3 fixable with the `--fix` option.
+
+# FLAKE8_CHECK
+(.venv) alex@DESKTOP-844Q6K3:/mnt/c/Users/1/mlops-course/lesson-08-code-review/src$ flake8 main.py
+main.py:1:1: F401 'os' imported but unused
+main.py:2:1: F401 'pandas as pd' imported but unused
+main.py:21:26: W292 no newline at end of file
+
+
+
+# RUFF_CHECK
+E501 Line too long (89 > 88)
+  --> model.py:12:89
+   |
+11 |     def __init__(self):
+12 |         """Инициализирует модель GradientBoostingRegressor с параметрами по умолчанию."""
+   |                                                                                         ^
+13 |         self.model = GradientBoostingRegressor()
+   |
+
+E501 Line too long (94 > 88)
+  --> model.py:21:89
+   |
+19 |             X (pd.DataFrame or np.ndarray): Матрица признаков поездок.
+20 |                 Ожидаются числовые признаки (pickup_datetime, pickup_longitude, etc.).
+21 |             y (pd.Series or np.ndarray): Целевая переменная - стоимость поездки (fare_amount).
+   |                                                                                         ^^^^^^
+22 |
+23 |         Returns:
+   |
+
+Found 2 errors.
+
+# FLAKE8_CHECK
+(.venv) alex@DESKTOP-844Q6K3:/mnt/c/Users/1/mlops-course/lesson-08-code-review/src$ flake8 model.py
+model.py:12:37: W292 no newline at end of file
+
+
+
+# RUFF_CHECK
+I001 [*] Import block is un-sorted or un-formatted
+ --> test_data.py:1:1
+  |
+1 | / import pandas as pd
+2 | | from src.data import load_data
+  | |______________________________^
+  |
+help: Organize imports
+
+F401 [*] `pandas` imported but unused
+ --> test_data.py:1:18
+  |
+1 | import pandas as pd
+  |                  ^^
+2 | from src.data import load_data
+  |
+help: Remove unused import: `pandas`
+
+Found 2 errors.
+[*] 2 fixable with the `--fix` option.
+
+# FLAKE8_CHECK
+(.venv) alex@DESKTOP-844Q6K3:/mnt/c/Users/1/mlops-course/lesson-08-code-review/tests$ flake8 test_data.py
+test_data.py:1:1: F401 'pandas as pd' imported but unused
+test_data.py:4:1: E302 expected 2 blank lines, found 1
+
